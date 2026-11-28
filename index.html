@@ -368,10 +368,9 @@ h1 { font-size: 1.5rem; padding: 8px 4px 4px; }
       <div class="row"><label style="width:70px">E-Mail</label><input type="email" id="cl-email" autocomplete="email" autocapitalize="off"></div>
       <div class="row"><label style="width:70px">Passwort</label><input type="password" id="cl-pass" autocomplete="current-password"></div>
       <div class="sheet-btns" style="margin-top:0">
-        <button class="btn-del" id="btn-signup" style="color:var(--accent)">Registrieren</button>
         <button class="btn-save" id="btn-login">Anmelden</button>
       </div>
-      <p class="hint" style="padding:8px 2px 0">Mit einem Konto werden deine Daten zusätzlich in der Cloud gesichert (Server in der EU) und automatisch zwischen deinen Geräten synchronisiert. Ohne Konto bleibt alles nur auf diesem Gerät.</p>
+      <p class="hint" style="padding:8px 2px 0">Privater Tracker – neue Konten können hier nicht angelegt werden. Mit einem Konto werden deine Daten zusätzlich in der Cloud gesichert (Server in der EU) und automatisch zwischen deinen Geräten synchronisiert. Ohne Konto bleibt alles nur auf diesem Gerät.</p>
     </div>
     <div id="cloud-logged-in" style="display:none">
       <p style="font-size:0.9rem;margin-bottom:4px">Angemeldet als <b id="cl-user"></b></p>
@@ -1231,16 +1230,6 @@ if (sb) {
     if (r.error) { showToast(authErrorText(r.error)); return; }
     document.getElementById("cl-pass").value = "";
     showToast("Angemeldet ✓");
-  });
-  document.getElementById("btn-signup").addEventListener("click", async () => {
-    const email = document.getElementById("cl-email").value.trim();
-    const pass = document.getElementById("cl-pass").value;
-    if (!email || !pass) { showToast("Bitte E-Mail und Passwort eingeben"); return; }
-    const r = await sb.auth.signUp({ email: email, password: pass });
-    if (r.error) { showToast(authErrorText(r.error)); return; }
-    document.getElementById("cl-pass").value = "";
-    if (r.data && r.data.session) showToast("Konto erstellt ✓");
-    else showToast("Bestätigungs-E-Mail gesendet – bitte Postfach prüfen");
   });
   document.getElementById("btn-logout").addEventListener("click", async () => {
     await sb.auth.signOut();
