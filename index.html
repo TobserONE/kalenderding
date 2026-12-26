@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mein Tracker">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#edf2f4">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Mein Tracker</title>
@@ -275,27 +275,141 @@ h1 { font-size: 1.5rem; padding: 8px 4px 4px; }
   width: 100%; padding: 12px 0; border-radius: 12px; border: none;
   background: var(--accent); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
 }
+/* ===== Neues Design ===== */
+:root {
+  color-scheme: light dark;
+  --bg:#edf2f4; --card:#ffffff; --text:#13262d; --text2:#566a72; --line:#d7e0e4;
+  --accent:#0d5c73; --on-accent:#ffffff; --soft:#dcebf0;
+  --green:#3a9d68; --yellow:#dda32a; --red:#c4452f;
+  --tint-up:#fae3dc; --tint-down:#d8efe0; --tint-same:#e1e8f1; --tint-mid:#faefcf;
+  --period:#b23a62; --trend:#c96f16;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0d1519; --card:#172227; --text:#e9f1f3; --text2:#94a7ae; --line:#2b3a41;
+    --accent:#66c3da; --on-accent:#08232c; --soft:#1d3a45;
+    --green:#56bd84; --yellow:#e5b448; --red:#f07f69;
+    --tint-up:#46291f; --tint-down:#1b3d2b; --tint-same:#23344a; --tint-mid:#40351a;
+    --period:#e0708f; --trend:#f0a04b;
+  }
+}
+body { font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+button { font-family: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
+.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.125em; }
+.i.fill { fill: currentColor; stroke: none; }
+.c-period { color: var(--period); }
+.view { padding: 14px 14px calc(100px + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.65rem; letter-spacing: -0.02em; padding: 6px 2px 14px; }
+
+.today-card { background: var(--accent); color: var(--on-accent); border-radius: 22px; padding: 18px; margin-bottom: 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.today-card .lab { font-size: 0.8rem; }
+.today-card .big { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; }
+.today-card .info { font-size: 0.8rem; margin-top: 2px; }
+.today-card button { flex: none; min-height: 44px; border: none; border-radius: 14px; padding: 0 16px; background: var(--on-accent); color: var(--accent); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+.today-card button:focus-visible { outline-color: var(--on-accent); }
+
+.month-nav { padding: 2px 0 10px; }
+.month-nav .title { letter-spacing: -0.01em; }
+.month-nav button { width: 44px; height: 44px; padding: 0; border-radius: 14px; }
+.weekdays { font-size: 0.75rem; }
+.tile { border-radius: 12px; min-height: 60px; padding: 5px 2px 8px; gap: 4px; }
+.tile .day { font-weight: 600; font-size: 0.8rem; }
+.tile.today .day { color: var(--accent); font-weight: 800; }
+.tile .w { font-size: min(0.68rem, 2.6vw); letter-spacing: -0.02em; }
+.tile .w .arrow { font-size: 0.75em; margin-left: -0.1em; }
+.tile .p-flag { top: 3px; right: 3px; font-size: 0.65rem; line-height: 1; color: var(--period); }
+.tile .n-flag { top: 6px; left: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--text2); }
+.act { height: 4px; border-radius: 2px; display: inline-block; }
+.tile .act { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); }
+.act.green { width: 26px; background: var(--green); }
+.act.yellow { width: 16px; background: var(--yellow); }
+.act.red { width: 7px; background: var(--red); }
+.legend { font-size: 0.76rem; gap: 8px 14px; padding-top: 12px; }
+.legend i.note { width: 5px; height: 5px; background: var(--text2); }
+
+.sheet { border-radius: 24px 24px 0 0; }
+.sheet h2 { font-size: 1.2rem; }
+.field label, .period-form .field label { width: auto; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.85rem !important; }
+.weight-row input { font-size: 1.7rem; font-weight: 700; border-radius: 14px; }
+.weight-row input::placeholder { font-weight: 400; font-size: 1.1rem; color: var(--text2); }
+.ampel button { font-size: 0.92rem; font-weight: 600; padding: 12px 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ampel button.sel-yellow { background: var(--tint-mid); }
+.btn-save, .range-btns button.on, .drnow-card button { color: var(--on-accent); }
+.sheet-btns button, .drnow-card button { min-height: 48px; border-radius: 14px; }
+.toggle-row, #in-note { border-radius: 14px; }
+
+.stats, .stats.no-cycle { gap: 10px; }
+.stat { text-align: left; border-radius: 18px; padding: 13px 14px; }
+.stats.no-cycle .stat { padding: 13px 10px; }
+.stat .v { font-size: clamp(0.95rem, 4.2vw, 1.3rem); letter-spacing: -0.02em; }
+.stat .l { font-size: 0.75rem; }
+.card, .period-form { border-radius: 20px; padding: 18px 16px; }
+.card h3, .period-form h3 { font-size: 1.05rem; }
+.card .sub { font-size: 0.78rem; }
+.range-btns button { min-height: 36px; border-radius: 11px; padding: 0 14px; font-size: 0.82rem; }
+.seg button { border-radius: 14px; min-height: 44px; }
+.seg button.on { background: var(--soft); }
+.period-form input { border-radius: 12px; min-width: 0; }
+.period-form > button { border-radius: 14px; min-height: 46px; }
+@media (prefers-color-scheme: dark) { .period-form > button { color: #2b0c17; } }
+.menu-btn { border-radius: 16px; color: var(--text); font-weight: 600; display: flex; align-items: center; gap: 12px; }
+.menu-btn .i { font-size: 1.25rem; color: var(--accent); }
+.menu-btn.danger .i { color: inherit; }
+.hint { font-size: 0.8rem; }
+.hint a { color: var(--accent); }
+
+.tabbar { padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); }
+.tabbar button { font-size: 0.75rem; font-weight: 600; padding: 4px 0; gap: 3px; }
+.tabbar button .ico { padding: 4px 18px; border-radius: 14px; display: flex; }
+.tabbar button.on .ico { background: var(--soft); }
+@media (prefers-color-scheme: dark) {
+  .today-card { background: #154452; color: #e9f1f3; }
+  .today-card button { background: var(--accent); color: var(--on-accent); }
+}
+input, textarea { font-family: inherit; }
+.switch, .period-form label.switch { flex: none; width: 51px; }
+.switch input:checked + .slider { background: var(--accent); }
+.switch #in-period:checked + .slider { background: var(--period); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</svg>
 
 <!-- ===== Kalender ===== -->
 <div class="view active" id="view-cal">
+  <div class="today-card">
+    <div>
+      <div class="lab" id="td-label"></div>
+      <div class="big" id="td-weight"></div>
+      <div class="info" id="td-info"></div>
+    </div>
+    <button id="td-btn"></button>
+  </div>
   <div class="month-nav">
-    <button id="btn-prev">‹</button>
+    <button id="btn-prev" aria-label="Vorheriger Monat">‹</button>
     <span class="title" id="month-title"></span>
-    <button id="btn-next">›</button>
+    <button id="btn-next" aria-label="Nächster Monat">›</button>
   </div>
   <div class="weekdays">
     <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
   </div>
   <div class="grid" id="cal-grid"></div>
   <div class="legend">
-    <span><i style="background:var(--green)"></i> Aktivität hoch</span>
-    <span><i style="background:var(--yellow)"></i> mittel</span>
-    <span><i style="background:var(--red)"></i> keine</span>
-    <span id="legend-period">🩸 Periode</span>
-    <span>📝 Notiz</span>
+    <span><b class="act green"></b> Aktivität hoch</span>
+    <span><b class="act yellow"></b> mittel</span>
+    <span><b class="act red"></b> keine</span>
+    <span id="legend-period"><span class="c-period"><svg class="i fill" aria-hidden="true"><use href="#i-drop"/></svg></span> Periode</span>
+    <span><i class="note"></i> Notiz</span>
   </div>
   <div class="legend">
     <span><i class="sq" style="background:var(--tint-up)"></i> Gewicht ↑</span>
@@ -352,18 +466,18 @@ h1 { font-size: 1.5rem; padding: 8px 4px 4px; }
       </div>
     </div>
     <div class="toggle-row">
-      <span class="lbl">🥼 Dr.-Now-Kommentare</span>
+      <span class="lbl">Dr.-Now-Kommentare</span>
       <label class="switch"><input type="checkbox" id="set-drnow"><span class="slider"></span></label>
     </div>
   </div>
   <div class="period-form" id="period-range-card">
-    <h3>🩸 Periode als Zeitraum eintragen</h3>
+    <h3>Periode als Zeitraum eintragen</h3>
     <div class="row"><label>Von</label><input type="date" id="p-start"></div>
     <div class="row"><label>Bis</label><input type="date" id="p-end"></div>
     <button id="btn-period-range">Zeitraum speichern</button>
   </div>
   <div class="period-form" id="cloud-card" style="display:none">
-    <h3>☁️ Cloud-Sync</h3>
+    <h3>Cloud-Sync</h3>
     <div id="cloud-logged-out">
       <div class="row"><label style="width:70px">E-Mail</label><input type="email" id="cl-email" autocomplete="email" autocapitalize="off"></div>
       <div class="row"><label style="width:70px">Passwort</label><input type="password" id="cl-pass" autocomplete="current-password"></div>
@@ -381,10 +495,10 @@ h1 { font-size: 1.5rem; padding: 8px 4px 4px; }
       </div>
     </div>
   </div>
-  <button class="menu-btn" id="btn-export">📤 Daten exportieren (Backup)</button>
-  <button class="menu-btn" id="btn-import">📥 Daten importieren</button>
+  <button class="menu-btn" id="btn-export"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>Daten exportieren (Backup)</button>
+  <button class="menu-btn" id="btn-import"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Daten importieren</button>
   <input type="file" id="import-file" accept=".json" style="display:none">
-  <button class="menu-btn danger" id="btn-wipe">🗑️ Alle Daten löschen</button>
+  <button class="menu-btn danger" id="btn-wipe"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Alle Daten löschen</button>
   <p class="hint">Deine Daten werden lokal auf diesem Gerät gespeichert – mit Cloud-Konto zusätzlich in der Cloud. Tipp: Öffne die Seite in Safari und wähle „Teilen → Zum Home-Bildschirm", um die App wie eine normale App zu nutzen.</p>
   <p class="hint"><a href="datenschutz.html">Datenschutz</a></p>
 </div>
@@ -403,14 +517,14 @@ h1 { font-size: 1.5rem; padding: 8px 4px 4px; }
   <div class="field">
     <label>Sportliche Aktivität</label>
     <div class="ampel">
-      <button id="a-green" title="hoch">🟢</button>
-      <button id="a-yellow" title="mittel">🟡</button>
-      <button id="a-red" title="keine">🔴</button>
+      <button id="a-green" title="hoch"><b class="act green"></b>Hoch</button>
+      <button id="a-yellow" title="mittel"><b class="act yellow"></b>Mittel</button>
+      <button id="a-red" title="keine"><b class="act red"></b>Keine</button>
     </div>
   </div>
   <div class="field" id="field-period">
     <div class="toggle-row">
-      <span class="lbl">🩸 Periode an diesem Tag</span>
+      <span class="lbl">Periode an diesem Tag</span>
       <label class="switch"><input type="checkbox" id="in-period"><span class="slider"></span></label>
     </div>
   </div>
@@ -426,9 +540,9 @@ h1 { font-size: 1.5rem; padding: 8px 4px 4px; }
 
 <!-- ===== Tab-Bar ===== -->
 <div class="tabbar">
-  <button data-view="view-cal" class="on"><span class="ico">📅</span>Kalender</button>
-  <button data-view="view-charts"><span class="ico">📈</span>Diagramme</button>
-  <button data-view="view-more"><span class="ico">⚙️</span>Mehr</button>
+  <button data-view="view-cal" class="on"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span>Kalender</button>
+  <button data-view="view-charts"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Diagramme</button>
+  <button data-view="view-more"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></span>Mehr</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -510,7 +624,25 @@ let calYear, calMonth;
   calMonth = now.getMonth();
 }
 
+// "Heute"-Karte: nutzt die Werte aus renderStats, damit beide Ansichten übereinstimmen
+function renderToday() {
+  renderStats();
+  const txt = id => document.getElementById(id).textContent;
+  const todayKey = keyOf(new Date());
+  const lastKey = Object.keys(data).filter(k => typeof data[k].w === "number").sort().pop();
+  document.getElementById("td-label").textContent =
+    !lastKey ? "Dein Gewicht" : lastKey === todayKey ? "Heute" : "Zuletzt am " + dateOf(lastKey).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
+  document.getElementById("td-weight").textContent = lastKey ? txt("st-weight") : "Noch leer";
+  const info = [];
+  if (txt("st-trend") !== "–") info.push("Ø 7 Tage: " + txt("st-trend"));
+  if (txt("st-delta") !== "–") info.push(txt("st-delta") + " in 7 Tagen");
+  document.getElementById("td-info").innerHTML = info.join("<br>");
+  document.getElementById("td-btn").textContent = data[todayKey] ? "Bearbeiten" : "Eintragen";
+}
+document.getElementById("td-btn").addEventListener("click", () => openSheet(keyOf(new Date())));
+
 function renderCalendar() {
+  renderToday();
   document.getElementById("month-title").textContent = MONTHS[calMonth] + " " + calYear;
   const grid = document.getElementById("cal-grid");
   grid.innerHTML = "";
@@ -543,13 +675,12 @@ function renderCalendar() {
     }
 
     let html = '<span class="day">' + day + "</span>";
-    const dotColor = e.a === "green" ? "var(--green)" : e.a === "yellow" ? "var(--yellow)" : e.a === "red" ? "var(--red)" : null;
-    html += dotColor ? '<span class="dot" style="background:' + dotColor + '"></span>' : '<span class="dot none"></span>';
+    if (["green", "yellow", "red"].includes(e.a)) html += '<span class="act ' + e.a + '"></span>';
     if (typeof e.w === "number") {
       html += '<span class="w">' + fmtW(e.w) + (arrow ? ' <span class="arrow">' + arrow + "</span>" : "") + "</span>";
     }
-    if (e.p && periodEnabled()) html += '<span class="p-flag">🩸</span>';
-    if (e.n) html += '<span class="n-flag">📝</span>';
+    if (e.p && periodEnabled()) html += '<span class="p-flag"><svg class="i fill" aria-hidden="true"><use href="#i-drop"/></svg></span>';
+    if (e.n) html += '<span class="n-flag"></span>';
     tile.innerHTML = html;
     tile.addEventListener("click", () => openSheet(key));
     grid.appendChild(tile);
@@ -746,27 +877,35 @@ function renderWeightChart() {
   [0, Math.floor((weightRange - 1) / 2), weightRange - 1].forEach(i => {
     const dd = new Date(start); dd.setDate(dd.getDate() + i);
     const lbl = dd.getDate() + "." + (dd.getMonth() + 1) + ".";
-    s += '<text x="' + X(i) + '" y="' + (H - 6) + '" font-size="9" fill="' + axisColor() + '" text-anchor="middle">' + lbl + "</text>";
+    s += '<text x="' + X(i) + '" y="' + (H - 6) + '" font-size="9" fill="' + axisColor() + '" text-anchor="' + (i === weightRange - 1 ? "end" : "middle") + '">' + lbl + "</text>";
   });
-  // 7-Tage-Trend (gestrichelt); Lücken ohne genug Messwerte unterbrechen die Linie
+  // Ab 90 Tagen: Tageswerte blass und dünn, Durchschnitt kräftig und durchgezogen obenauf
+  const longRange = weightRange >= 90;
+  let trendSvg = "";
+  // 7-Tage-Trend (bei 30 Tagen gestrichelt); Lücken ohne genug Messwerte unterbrechen die Linie
   if (trend.length >= 2) {
     let tp = "", prevI = null;
     trend.forEach(p => {
       tp += (prevI !== null && p.i - prevI === 1 ? "L" : "M") + X(p.i).toFixed(1) + " " + Y(p.w).toFixed(1) + " ";
       prevI = p.i;
     });
-    s += '<path d="' + tp.trim() + '" fill="none" stroke="var(--trend)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>';
+    trendSvg = '<path d="' + tp.trim() + '" fill="none" stroke="var(--trend)" stroke-width="' + (longRange ? 3 : 2) + '"' + (longRange ? "" : ' stroke-dasharray="5 4"') + ' stroke-linejoin="round" stroke-linecap="round"/>';
   }
-  document.getElementById("w-trend-sub").style.display = trend.length >= 2 ? "" : "none";
+  const trendSub = document.getElementById("w-trend-sub");
+  trendSub.style.display = trend.length >= 2 ? "" : "none";
+  trendSub.textContent = (longRange ? "Kräftige" : "Gestrichelte") + " Linie = 7-Tage-Durchschnitt";
+  const fade = longRange && trendSvg;
+  if (!fade) s += trendSvg;
   // Linie
   const path = pts.map((p, idx) => (idx === 0 ? "M" : "L") + X(p.i).toFixed(1) + " " + Y(p.w).toFixed(1)).join(" ");
-  s += '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  s += '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="' + (fade ? 1.2 : 2.5) + '"' + (fade ? ' opacity="0.45"' : "") + ' stroke-linejoin="round" stroke-linecap="round"/>';
   // Punkte (bei langen Zeiträumen ausblenden)
-  if (weightRange <= 90) {
+  if (!longRange || !fade && weightRange <= 90) {
     pts.forEach(p => {
       s += '<circle cx="' + X(p.i) + '" cy="' + Y(p.w) + '" r="2.6" fill="var(--accent)"/>';
     });
   }
+  if (fade) s += trendSvg;
   s += "</svg>";
   el.innerHTML = s;
 }

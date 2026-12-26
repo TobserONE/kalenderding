@@ -1,4 +1,4 @@
-const CACHE = "mein-tracker-v10";
+const CACHE = "mein-tracker-v11";
 const FILES = ["./", "./index.html", "./manifest.json", "./supabase.js", "./icon-180.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
